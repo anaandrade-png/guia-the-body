@@ -24,3 +24,7 @@ Projeto de estudo feito por fã, sem vínculo com a Netflix ou com os produtores
 ## Autora
 
 Ana Carolina Andrade
+
+## Acesse o projeto
+
+[Abrir o Guia de fã: The Body](https://anaandrade-png.github.io/guia-the-body/)
