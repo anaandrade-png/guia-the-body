@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Body | Guia de fã</title>
+<style>
+:root{color-scheme:dark;--bg:#17122b;--card:#241d40;--ink:#ece8ff;--soft:#b3aad6;--gold:#e8c35a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:38rem;margin:auto;padding:1.5rem 1rem}
+h1{font:italic 3rem/1 Georgia,serif;margin:0}
+h2{font:1.5rem Georgia,serif;margin-top:2rem}
+p{color:var(--soft)}
+progress{width:100%;accent-color:var(--gold)}
+ol,ul{list-style:none;padding:0}
+li{background:var(--card);border-radius:8px;padding:.8rem;margin:.5rem 0}
+li label{display:flex;gap:.6rem;align-items:center}
+input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--gold)}
+select{font:inherit;background:var(--bg);color:var(--ink);border-radius:6px;padding:.3rem;margin-top:.5rem}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(23,18,43,.75),rgba(23,18,43,.85)),url("fundo.jpg") center/cover}
+html{background:var(--bg)}
+body{background:transparent}
+</style>
+</head>
+<body>
+<main>
+  <h1>The Body</h1>
+  <p>Guia de fã, sem spoilers. Em um colégio católico, um trote da equipe de dança dá errado e as alunas passam a ter visões que abalam a cidade.</p>
+  <h2>Episódios</h2>
+  <p id="status" aria-live="polite"></p>
+  <progress id="barra" max="8" value="0" aria-label="Episódios assistidos"></progress>
+  <ol id="episodios"></ol>
+  <h2>Personagens e elenco</h2>
+  <ul id="elenco"></ul>
+</main>
+<script>
+const titulos = ['Slutty God','Jesus, Literally','Unholy Thoughts','I Saw Grace Franklin with the Devil',
+  'Faking It','Star Quality','Holy Trinity','Coming Out'];
+const elenco = [['Anya Butler','Kristina Bogic'],['Elise Zakaria','Sara Boustany'],
+  ['Lisbeth Anderson','Geena Meszaros'],['Grace Franklin','Sofia Wylie'],['Maddie Delaney','Shirley Chen'],
+  ['Leo Anderson','Jackson Kelly'],['Padre Franklin','Nnamdi Asomugha'],['Catherine Anderson','Louisa Krause']];
+let dados = {};
+try { dados = JSON.parse(localStorage.getItem('the-body')) || {}; } catch {}
+
+function salvar() {
+  try { localStorage.setItem('the-body', JSON.stringify(dados)); } catch {}
+  const n = titulos.filter((_, i) => dados[i]?.visto).length;
+  document.getElementById('barra').value = n;
+  document.getElementById('status').textContent = `${n} de ${titulos.length} episódios assistidos`;
+}
+
+titulos.forEach((titulo, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<label><input type="checkbox"> <span>${i + 1}. ${titulo}</span></label>
+    <select aria-label="Nota do episódio ${i + 1}"><option value="">Sem nota</option>
+    ${[1,2,3,4,5].map(n => `<option value="${n}">${'★'.repeat(n)}</option>`).join('')}</select>`;
+  const check = li.querySelector('input'), nota = li.querySelector('select');
+  check.checked = !!dados[i]?.visto;
+  nota.value = dados[i]?.nota || '';
+  li.onchange = () => { dados[i] = {visto: check.checked, nota: nota.value}; salvar(); };
+  document.getElementById('episodios').append(li);
+});
+
+document.getElementById('elenco').innerHTML = elenco
+  .map(([p, a]) => `<li><b>${p}</b><br>${a}</li>`).join('');
+salvar();
+</script>
+</body>
+</html>
